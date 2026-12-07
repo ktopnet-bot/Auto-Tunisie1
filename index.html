@@ -297,7 +297,24 @@ nav{display:block;padding:0 8px}
 nav>div,nav div{display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;width:100%;max-width:none;height:100%;align-items:center;justify-items:center;margin:0}
 nav button.t{width:100%}
 @media (max-height:520px){.menu{width:min(440px,calc(100% - 48px));display:grid;grid-template-columns:1fr 1fr;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100% - 100px);overflow:auto}.menu button{font-size:15px;min-height:36px}nav{height:58px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
-.nzh .nzg{margin-top:12px;gap:6px}.nzh .nzg div{padding:8px 8px;font-size:15px;min-width:0}.nzh .nzg small{margin:0 0 2px;font-size:9.5px;letter-spacing:.06em}.nzu{font-size:10.5px;color:#aab0cf;margin-top:8px;text-align:right}.nzh .big{font-size:clamp(40px,13vw,54px)}</style>
+.nzh .nzg{margin-top:12px;gap:6px}.nzh .nzg div{padding:8px 8px;font-size:15px;min-width:0}.nzh .nzg small{margin:0 0 2px;font-size:9.5px;letter-spacing:.06em}.nzu{font-size:10.5px;color:#aab0cf;margin-top:8px;text-align:right}.nzh .big{font-size:clamp(40px,13vw,54px)}
+.nzal{display:block;width:100%;text-align:left;border:0;border-radius:20px;padding:12px 16px;margin:10px 0 0;font:inherit;color:var(--fg)}
+.nzal b{display:block;font-size:15px}.nzal span{font-size:12.5px;opacity:.85}
+.nzal.o{background:#ffe5c4;color:#7a3d00}.nzal.r{background:#ffdcdf;color:#99202a}
+:root[data-theme="dark"] .nzal.o{background:#40290c;color:#ffc27a}:root[data-theme="dark"] .nzal.r{background:#46161b;color:#ff9aa3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nzal.o{background:#40290c;color:#ffc27a}:root:not([data-theme="light"]) .nzal.r{background:#46161b;color:#ff9aa3}}
+.rl .nzal{margin:0 0 12px}
+nav button.t{position:relative}.nzbg{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.nzs4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.nzs4 div{background:var(--sf);border-radius:16px;padding:10px 12px;font-weight:800;font-size:18px;min-width:0}
+.nzs4 small{display:block;font-size:9.5px;letter-spacing:.06em;color:var(--mut);font-weight:800;margin-bottom:3px}
+.nzs4 em{font-style:normal;font-size:11px;color:var(--mut);margin-left:4px;font-weight:700}
+.nzbar{margin-top:14px}.nzbt{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}.nzbt b{color:var(--fg)}
+.nzbt .nzbd{background:var(--sf)}
+.nzpg{height:10px;border-radius:6px;background:var(--sf);margin-top:8px;overflow:hidden}.nzpg i{display:block;height:100%;background:var(--ok);border-radius:6px}.nzpg i.r{background:var(--bad)}
+.nzbars.s{gap:5px;height:110px;margin-top:20px}.nzbars.s div{border-radius:6px 6px 3px 3px}.nzbars.s span{font-size:9.5px;left:-8px;right:-8px}
+.nzbm{display:flex;gap:5px;margin-top:4px}.nzbm i{flex:1;text-align:center;font-style:normal;font-size:10px;color:var(--mut);font-weight:700}
+</style>
 </head>
 <body>
 <header id="hd"></header>
@@ -378,7 +395,7 @@ const PUMP='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
 const NV={h:'<svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8v4h2V4h-7v2h4l-6 6-4-4-8 8z"/></svg>',a:'<svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6v-5c0-3-1.6-5.4-4.5-6V4a1.5 1.5 0 00-3 0v1C7.6 5.6 6 8 6 11v5l-2 2v1h16v-1z"/></svg>',p:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'};
 const tndH=v=>nf(v,3)+'<em>TND</em>';
 function tileOf(txt,cls){const m=String(txt).match(/^(Dans|Dépassé de|En retard de)\s+(.*)$/);return `<span class="nzl ${cls}">${m?'<small>'+m[1]+'</small>'+m[2]:txt}</span>`}
-function rtiles(z,auto){return z.rows.map(r=>tileOf(r.txt,r.st==='late'?'r':r.st==='warn'?'o':(z.kind==='entretien'?'o':(auto?'g':'b')))).join('')}
+function rtiles(z,auto){return z.rows.map(r=>tileOf(r.txt,r.st==='late'?'r':r.st==='warn'?'o':(z.kind==='entretien'?'o':(auto?'g':'b')))+(r.eta?`<span class="nzl b"><small>Estimé</small>≈ ${dshort(r.eta)}</span>`:'')).join('')}
 function heroKm(d){const c=d.c;const ids=d.f.filter(x=>d.cons[x.id]),v=ids.map(x=>d.cons[x.id]);
  const rg=ids.map(x=>d.rng[x.id]).filter(Boolean);
  const t=(l,x)=>`<div><small>${l}</small>${x}</div>`;
@@ -396,6 +413,36 @@ function row(d,x){
  else if(x.t==='liste'){a=esc(x.title);b=x.items.filter(i=>i.d).length+'/'+x.items.length+' terminés'}
  const pl=x.t==='plein';r=String(r).replace(/ TND/g,'<em>TND</em>');
  return `<button class="it" data-open="${x.id}"><div class="ic" style="background:${pl?'var(--ink)':col}">${pl?PUMP:ic}</div><div class="bd"><div class="l1"><span>${esc(a)}</span><span>${r}</span></div><div class="nzd">${dshort(x.date)}</div>${b?`<div class="l2">${b}</div>`:''}</div></button>`;
+}
+
+const RSD={km:1000,j:30,on:false};
+function RS(){try{return Object.assign({},RSD,JSON.parse(localStorage.getItem('carnet-rset')||'{}'))}catch(e){return{...RSD}}}
+function RSsave(o){try{localStorage.setItem('carnet-rset',JSON.stringify(o))}catch(e){}}
+function dailyKm(d){
+ const T=new Date(today()+'T00:00');let a=d.e.filter(x=>x.km>0&&x.t!=='rappel');
+ const rc=a.filter(x=>(T-new Date(x.date+'T00:00'))/864e5<=150);if(rc.length>=2)a=rc;
+ if(a.length<2)return 0;a.sort((x,y)=>x.date.localeCompare(y.date)||x.km-y.km);
+ const f=a[0],l=a[a.length-1],dd=Math.round((new Date(l.date+'T00:00')-new Date(f.date+'T00:00'))/864e5);
+ return dd>=7&&l.km>f.km?(l.km-f.km)/dd:0;
+}
+function urgent(d){return remItems(d).filter(z=>z.rank<2)}
+function banner(d){const u=urgent(d);if(!u.length)return '';const late=u.filter(z=>z.rank===0).length;
+ return `<button class="nzal ${late?'r':'o'}" data-t="rem"><b>${late?'⚠️':'🔔'} ${u.length} rappel${u.length>1?'s':''} à traiter</b><span>${u.slice(0,3).map(z=>esc(z.type)).join(' · ')}${u.length>3?' …':''}</span></button>`}
+function statsPro(d){
+ if(d.f.length<2)return '';
+ const nowM=today().slice(0,7),mo={};
+ d.e.filter(x=>x.t==='plein').forEach(x=>{const m=x.date.slice(0,7);mo[m]=(mo[m]||0)+pt(x)});
+ const keys=[];let k=nowM;for(let i=0;i<12;i++){keys.unshift(k);k=prevKey(k)}
+ const vals=keys.map(m=>mo[m]||0),mx=Math.max(...vals)||1;
+ const l3=keys.slice(-4,-1),av=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const f3=l3.map(m=>mo[m]||0).filter(v=>v>0),t3=l3.map(m=>mstat(d,m).cost).filter(v=>v>0);
+ const budget=f3.length?av(f3):null,annual=t3.length?av(t3)*12:null;
+ const first=d.f[0],last=d.f[d.f.length-1],dist=last.km-first.km;
+ const fuel=d.f.slice(1).reduce((a,x)=>a+pt(x),0),all=d.e.filter(x=>x.date>=first.date&&amt(x)).reduce((a,x)=>a+amt(x),0)-pt(first);
+ const L=d.f.reduce((a,x)=>a+x.l,0),C=d.f.reduce((a,x)=>a+pt(x),0),pm=L>0?C/L:0,pl=last.p||0,dp=pm&&pl?Math.round((pl-pm)/pm*100):null;
+ const cm=mo[nowM]||0,pc=budget?Math.round(cm/budget*100):null;
+ const t=(l,v,u)=>`<div><small>${l}</small>${v}${u?'<em>'+u+'</em>':''}</div>`;
+ return `<div class="nzp"><div class="nzph"><span>Statistiques avancées</span></div><div class="nzs4">${t('COÛT / KM CARBURANT',dist>0?nf(fuel/dist,3):'–','TND')}${t('COÛT / KM TOTAL',dist>0?nf(all/dist,3):'–','TND')}${t('PRIX MOYEN / L',pm?nf(pm,3):'–','TND')}${t('DERNIER PRIX / L',pl?nf(pl,3):'–',dp===null?'':(dp>0?'+':'')+dp+'%')}${t('BUDGET CARBURANT / MOIS',budget?nf(budget,0):'–',budget?'TND':'')}${t('PROJECTION ANNUELLE',annual?nf(annual,0):'–',annual?'TND':'')}</div>${pc!==null?`<div class="nzbar"><div class="nzbt"><span>Ce mois : <b>${nf(cm,0)} TND</b></span><span class="nzbd ${pc>100?'up':'dn'}">${pc}% du budget</span></div><div class="nzpg"><i class="${pc>100?'r':''}" style="width:${Math.min(100,pc)}%"></i></div></div>`:''}<div class="nzkk">CARBURANT · 12 DERNIERS MOIS (TND)</div><div class="nzbars s">${vals.map((v,i)=>`<div class="${i===11?'b':'a'}" style="height:${Math.max(3,v/mx*100)}%"><span>${i>=9&&v?nf(v,0):''}</span></div>`).join('')}</div><div class="nzbm">${keys.map(m=>'<i>'+mname(m,{month:'narrow'})+'</i>').join('')}</div></div>`;
 }
 function autoAvg(d){const v=d.ivs.slice(-5);return v.length?{km:v.reduce((a,b)=>a+b.km,0)/v.length,days:v.reduce((a,b)=>a+b.days,0)/v.length}:null}
 function nextFill(d){
@@ -416,7 +463,7 @@ function hist(d){
  let es=d.e.filter(x=>inPer(x)&&x.t!=='rappel').sort((a,b)=>b.date.localeCompare(a.date)||(b.km||0)-(a.km||0));
  if(q)es=es.filter(x=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
  if(!es.length)return `<div class="emp">${q?'Aucun résultat.':'Aucun enregistrement. Touchez + pour ajouter un plein, un entretien ou une dépense.'}</div>`;
- let h=(q?'':remStrip(d))+'<div class="tl">',cm=null;const now=today().slice(0,7);
+ let h=(q?'':banner(d)+remStrip(d))+'<div class="tl">',cm=null;const now=today().slice(0,7);
  es.forEach(x=>{const m=x.date.slice(0,7);
   if(m!==cm&&m<now&&!q){const s=mstat(d,m),p=mstat(d,prevKey(m));
    let bd='';if(s.avg&&p.avg){const pc=Math.round((s.avg-p.avg)/p.avg*100);bd=`<span class="nzbd ${pc>0?'up':'dn'}">${pc>0?'+':''}${pc}%</span>`}
@@ -441,11 +488,11 @@ function rdue(x,d){
 }
 const ICO={entretien:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>',depense:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>'};
 function remItems(d){
- const out=[],have=new Set(),T=new Date(today()+'T00:00');
+ const out=[],have=new Set(),T=new Date(today()+'T00:00'),th=RS(),dk=dailyKm(d);
  const mk=(id,kind,type,nk,nd,auto)=>{
   const rows=[];let rank=2,key=1e12;
-  if(nk){const l=nk-d.cur,st=l<0?'late':l<1000?'warn':'ok';rows.push({ic:'🔢',label:nf(nk,0)+' km',txt:l>=0?'Dans '+nf(l,0)+' km':'Dépassé de '+nf(-l,0)+' km',st});rank=Math.min(rank,{late:0,warn:1,ok:2}[st]);key=Math.min(key,l*1000/30)}
-  if(nd){const j=Math.round((new Date(nd+'T00:00')-T)/864e5),st=j<0?'late':j<30?'warn':'ok';rows.push({ic:'📅',label:dfull(nd),txt:j===0?"Aujourd'hui":j>0?'Dans '+j+' jour'+(j>1?'s':''):'En retard de '+(-j)+' jour'+(-j>1?'s':''),st});rank=Math.min(rank,{late:0,warn:1,ok:2}[st]);key=Math.min(key,j*86400000)}
+  if(nk){const l=nk-d.cur,st=l<0?'late':l<th.km?'warn':'ok';rows.push({ic:'🔢',eta:(l>0&&dk>0&&!nd)?addU(today(),Math.round(l/dk),'jours'):'',label:nf(nk,0)+' km',txt:l>=0?'Dans '+nf(l,0)+' km':'Dépassé de '+nf(-l,0)+' km',st});rank=Math.min(rank,{late:0,warn:1,ok:2}[st]);key=Math.min(key,l*1000/30)}
+  if(nd){const j=Math.round((new Date(nd+'T00:00')-T)/864e5),st=j<0?'late':j<th.j?'warn':'ok';rows.push({ic:'📅',label:dfull(nd),txt:j===0?"Aujourd'hui":j>0?'Dans '+j+' jour'+(j>1?'s':''):'En retard de '+(-j)+' jour'+(-j>1?'s':''),st});rank=Math.min(rank,{late:0,warn:1,ok:2}[st]);key=Math.min(key,j*86400000)}
   if(rows.length)out.push({id,kind,type,rows,rank,key,auto});
  };
  d.e.filter(x=>x.t==='rappel').forEach(x=>{const z=rdue(x,d);have.add(z.r.kind+'|'+z.r.type);mk(x.id,z.r.kind,z.r.type,z.nk,z.nd,false)});
@@ -724,7 +771,7 @@ function reports(d){
  const grid=(...c)=>`<div class="cg">${c.join('')}</div>`;
  if(rtab==='gen'){
   const bal=rev-cost;
-  h+=genInsights(d)+grid(card(bal<0?'↘':'↗',C.teal,'Bilan',tnd(Math.abs(bal)),per_(Math.abs(bal))),
+  h+=genInsights(d)+statsPro(d)+grid(card(bal<0?'↘':'↗',C.teal,'Bilan',tnd(Math.abs(bal)),per_(Math.abs(bal))),
    card('📍',C.dist,'Distance',nf(dist,0)+' km',[['Moyenne journalière',nf(dist/days,0)+' km']]),
    card('↘',C.dep,'Coût',tnd(cost),per_(cost)),
    card('↗',C.rev,'Le revenu',tnd(rev),per_(rev)));
@@ -753,14 +800,14 @@ function render(){
  $('#hd').innerHTML=`<button class="car" data-a="cars"><div class="av">${c?esc(c.name[0].toUpperCase()):'+'}</div><div><b>${c?esc(c.name):'Ajouter une voiture'}</b><small>${c?esc((c.model||c.fuel)+' · '+kmf(d.cur)):'Touchez ici'}</small></div></button>${hbtn()}`;
  $('#sr').innerHTML=sch?`<div class="sr" style="background:var(--hd)"><input id="q" value="${esc(q)}" placeholder="Rechercher" aria-label="Rechercher"></div>`:'';
  if(sch&&!$('#q').dataset.f){$('#q').dataset.f=1;$('#q').focus()}
- $('#nav').innerHTML=`<button class="t" data-t="hist" aria-current="${tab==='hist'}">${NV.h}<span>Historique</span></button><button class="t" data-t="rap" aria-current="${tab==='rap'}">${NV.r}<span>Rapports</span></button><div><button class="fab ${menu?'on':''}" data-a="fab" aria-label="Ajouter">+</button></div><button class="t" data-t="rem" aria-current="${tab==='rem'}">${NV.a}<span>Rappels</span></button><button class="t" data-t="plus" aria-current="${tab==='plus'}">${NV.p}<span>Plus</span></button>`;
+ $('#nav').innerHTML=`<button class="t" data-t="hist" aria-current="${tab==='hist'}">${NV.h}<span>Historique</span></button><button class="t" data-t="rap" aria-current="${tab==='rap'}">${NV.r}<span>Rapports</span></button><div><button class="fab ${menu?'on':''}" data-a="fab" aria-label="Ajouter">+</button></div><button class="t" data-t="rem" aria-current="${tab==='rem'}">${NV.a}${(()=>{const u=d?urgent(d).length:0;return u?`<b class="nzbg">${u}</b>`:''})()}<span>Rappels</span></button><button class="t" data-t="plus" aria-current="${tab==='plus'}">${NV.p}<span>Plus</span></button>`;
  $('#mn').innerHTML=menu?`<div class="scrim" data-a="fab"></div><div class="menu">${ORDER.map(k=>`<button data-new="${k}"><div class="ic" style="background:${IC[k][1]}">${IC[k][0]}</div>${IC[k][2]}</button>`).join('')}</div>`:'';
  let h='';
  if(!d)h='<div class="emp"><p>Ajoutez votre voiture pour commencer.</p><button class="btn" data-a="addcar">Ajouter une voiture</button> <button class="btn g" data-a="imp">Importer une sauvegarde</button></div>';
  else if(tab==='hist')h=(q?'':heroKm(d))+fbar()+hist(d);
  else if(tab==='rap')h=reports(d);
  else if(tab==='rem')h=remList(d);
- else h=`<h2>Plus</h2><div class="acts" style="flex-direction:column"><button class="btn g" data-a="addcar">Ajouter une voiture</button><button class="btn g" data-a="theme">Thème clair / sombre</button><button class="btn g" data-a="gd">Google Drive (synchronisation)</button><button class="btn g" data-a="csv">Exporter (CSV)</button><button class="btn g" data-a="json">Sauvegarde complète (JSON)</button><button class="btn g" data-a="imp">Importer</button><button class="btn g" data-a="types">Type d'entretiens</button><button class="btn g" data-a="about">À propos</button></div><p class="mut2" style="text-align:center;margin-top:28px">Créé par Kamel Nasralli</p>`;
+ else h=`<h2>Plus</h2><div class="acts" style="flex-direction:column"><button class="btn g" data-a="addcar">Ajouter une voiture</button><button class="btn g" data-a="theme">Thème clair / sombre</button><button class="btn g" data-a="rset">Rappels intelligents (alertes)</button><button class="btn g" data-a="gd">Google Drive (synchronisation)</button><button class="btn g" data-a="csv">Exporter (CSV)</button><button class="btn g" data-a="json">Sauvegarde complète (JSON)</button><button class="btn g" data-a="imp">Importer</button><button class="btn g" data-a="types">Type d'entretiens</button><button class="btn g" data-a="about">À propos</button></div><p class="mut2" style="text-align:center;margin-top:28px">Créé par Kamel Nasralli</p>`;
  $('#app').innerHTML=h;
 }
 function carsList(){
@@ -1060,6 +1107,10 @@ function doImport(){
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-close]');if(!t)return;const D=t.dataset;
  if(D.tpclose){$('#tps').innerHTML='';return}
+
+ if(D.a==='rset'){rsetPage();return}
+ if(D.a==='rssave'){const o=RS();o.km=Math.max(0,+$('#rk').value||0);o.j=Math.max(0,+$('#rj').value||0);RSsave(o);close();render();toast('Réglages enregistrés');return}
+ if(D.a==='rsnotif'){ntfToggle();return}
  if(D.a==='gd'){gdPage();return}
  if(D.a==='gdsave'){gdStore(true);return}
  if(D.a==='gdsync'){if(gdStore(false))gSync();return}
@@ -1077,7 +1128,7 @@ document.addEventListener('click',e=>{
  if(D.a==='tpdel'){if(!t.dataset.arm){t.dataset.arm=1;t.textContent='Confirmer ?';return}
   const o=tpL[+D.i];S.types=(S.types&&S.types.length?S.types:[...DEFTYPES]).filter(x=>x!==o);save();tpPage();return}
  if(D.close&&(t.tagName==='BUTTON'||e.target===t)){close();return}
- if(D.a==='about'){$('#ov').innerHTML=`<div class="pg"><div class="ph t"><button class="ib" data-close="1" aria-label="Retour">←</button><span>À propos</span></div><div class="pb" style="text-align:center;padding-top:40px"><div style="font-size:64px" aria-hidden="true">🚗</div><h2 style="font-size:28px;margin:10px 0 4px">Auto Tunisie</h2><div class="mut2">Version 3.2</div><p style="margin:24px 0;font-size:18px">Suivez la consommation, les pleins, l'entretien et les dépenses de votre voiture, en dinars tunisiens (TND).</p><hr style="border:0;border-top:1px solid var(--line)"><div class="mut2" style="margin-top:20px">Créé par</div><div style="font-size:24px;font-weight:500;margin-top:4px">Kamel Nasralli</div></div></div>`;return}
+ if(D.a==='about'){$('#ov').innerHTML=`<div class="pg"><div class="ph t"><button class="ib" data-close="1" aria-label="Retour">←</button><span>À propos</span></div><div class="pb" style="text-align:center;padding-top:40px"><div style="font-size:64px" aria-hidden="true">🚗</div><h2 style="font-size:28px;margin:10px 0 4px">Auto Tunisie</h2><div class="mut2">Version 3.3</div><p style="margin:24px 0;font-size:18px">Suivez la consommation, les pleins, l'entretien et les dépenses de votre voiture, en dinars tunisiens (TND).</p><hr style="border:0;border-top:1px solid var(--line)"><div class="mut2" style="margin-top:20px">Créé par</div><div style="font-size:24px;font-weight:500;margin-top:4px">Kamel Nasralli</div></div></div>`;return}
  if(D.a==='share'){shareSummary();return}
  if(D.a==='flt'){fltPage();return}
  if(D.a==='per'){perPage();return}
@@ -1111,8 +1162,27 @@ document.addEventListener('click',e=>{
   if(D.cid){Object.assign(S.cars.find(c=>c.id===D.cid),o)}else{const c={id:uid(),...o};S.cars.push(c);S.sel=c.id}
   save();close();render()}
 });
+
+function rsetPage(){const o=RS(),sup='Notification' in window,pm=sup?Notification.permission:'unsupported';
+ const on=o.on&&pm==='granted';
+ $('#ov').innerHTML=`<div class="pg"><div class="ph t"><button class="ib" data-close="1" aria-label="Retour">←</button><span>Rappels intelligents</span></div><div class="pb"><p class="mut2">Un rappel passe en <b>orange</b> quand il est proche, en <b>rouge</b> quand il est dépassé. Pour les rappels au km, une date estimée est calculée d'après votre kilométrage quotidien moyen.</p><label class="mut2" style="display:block;margin-top:16px">Avertir à l'avance (km)</label><input id="rk" type="number" inputmode="numeric" value="${o.km}"><label class="mut2" style="display:block;margin-top:16px">Avertir à l'avance (jours)</label><input id="rj" type="number" inputmode="numeric" value="${o.j}"><button class="btn g" data-a="rsnotif" style="margin-top:20px;width:100%">${sup?(on?'🔔 Notifications activées (toucher pour désactiver)':'🔕 Activer les notifications'):'Notifications non disponibles ici'}</button><p class="mut2" style="margin-top:8px;font-size:13px">Les notifications s'affichent à l'ouverture de l'application (une fois par jour et par rappel).</p><button class="btn" data-a="rssave" style="margin-top:20px;width:100%">Enregistrer</button></div></div>`}
+function ntfToggle(){const o=RS();
+ if(!('Notification' in window)){toast('Non pris en charge');return}
+ if(o.on){o.on=false;RSsave(o);rsetPage();toast('Notifications désactivées');return}
+ Notification.requestPermission().then(p=>{if(p==='granted'){o.on=true;RSsave(o);rsetPage();notifyDue(true);toast('Notifications activées')}else toast('Autorisation refusée')}).catch(()=>toast('Non disponible'))}
+function notifyDue(force){
+ try{const o=RS();if(!o.on||!('Notification' in window)||Notification.permission!=='granted')return;
+  const d=calc();if(!d)return;let seen={};try{seen=JSON.parse(localStorage.getItem('carnet-nlast')||'{}')}catch(e){}
+  const T=today();urgent(d).forEach(z=>{const key=z.id;if(!force&&seen[key]===T)return;seen[key]=T;
+   const late=z.rank===0,body=z.rows.map(r=>r.txt).join(' · ');
+   const opt={body,icon:'icon-192.png',tag:'r-'+z.id};
+   const title=(late?'⚠️ ':'🔔 ')+z.type;
+   if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification(title,opt)).catch(()=>{try{new Notification(title,opt)}catch(e){}});
+   else new Notification(title,opt)});
+  localStorage.setItem('carnet-nlast',JSON.stringify(seen))}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')notifyDue(false)});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#app').innerHTML=hist(calc()||{e:[],cons:{},c:{}})}});
-render();
+render();notifyDue(false);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')
 </script>
 </body>
